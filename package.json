@@ -1,12 +1,20 @@
 {
   "name": "local-delivery-marketplace",
   "private": true,
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev:client": "npm --workspace client run dev",
     "dev:server": "npm --workspace server run dev",
     "build": "npm --workspace client run build",
     "test": "npm --workspace server test",
     "start": "npm --workspace server start"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "msnodesqlv8": "^6.3.0",
+    "mssql": "^12.8.4"
   }
 }
