@@ -3,6 +3,7 @@ import auth from './routes/auth.js'
 import customer from './routes/customer.js'
 import partner from './routes/partner.js'
 import rider from './routes/rider.js'
+import admin from './routes/admin.js'
 import session from 'express-session'
 
 const port = 3000;
@@ -24,6 +25,7 @@ app.use('/api/auth', auth);
 app.use('/api/customer', customer);
 app.use('/api/partner', partner);
 app.use('/api/rider', rider);
+app.use('/api/admin', admin);
 
 app.get('/', (req, res) => {
     return res.json({greeting : 'hello world'});
