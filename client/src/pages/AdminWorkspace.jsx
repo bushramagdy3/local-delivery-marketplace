@@ -41,8 +41,7 @@ export default function AdminWorkspace({ section }) {
       } else if (section === 'zones') {
         setData(await apiRequest('/api/admin/zones'));
       } else if (section === 'super-admin') {
-        await apiRequest('/api/dashboard/admin/super-admin');
-        setData(await apiRequest('/api/admin/admins'));
+        if (isSuperAdmin) setData(await apiRequest('/api/admin/admins'));
       } else if (section === 'insights') {
         let result;
         if (insight === 'zones') result = await apiRequest(`/api/admin/insights/zone-comparison?fromDate=${fromDate}&toDate=${toDate}`);
@@ -52,7 +51,7 @@ export default function AdminWorkspace({ section }) {
         setData(result || {});
       } else setData({});
     } catch (requestError) { setError(requestError.message); }
-  }, [section, insight, fromDate, toDate, reportDate]);
+  }, [section, isSuperAdmin, insight, fromDate, toDate, reportDate]);
 
   useEffect(() => { load().finally(() => setLoading(false)); }, [load]);
 

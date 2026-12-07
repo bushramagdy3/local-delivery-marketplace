@@ -5,3 +5,19 @@ export function requireAuth(req, res, next){
     }
     res.status(401).json({message: "Please login to access your profile."});
 }
+
+export function requireAdmin(req, res, next){
+    if(req.session.user.role == 'admin'){
+        next();
+        return;
+    }
+    res.status(403).json({message: 'You do not have permission to access this page.'});
+}
+
+export function requireSuperAdmin(req, res, next){
+    if(req.session.user.role == 'admin' && req.session.user.adminRole == 'Super Admin'){
+        next();
+        return;
+    }
+    res.status(403).json({message: 'This action is available to Super Admins only.'});
+}

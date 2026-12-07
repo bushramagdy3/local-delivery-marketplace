@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { apiRequest } from '../api.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import CustomerWorkspace from './CustomerWorkspace.jsx';
 import PartnerWorkspace from './PartnerWorkspace.jsx';
@@ -36,34 +34,15 @@ export default function DashboardPage() {
   const { section } = useParams();
   const { user } = useAuth();
   const { role } = user;
-  const [serverCheck, setServerCheck] = useState('Checking server permissions…');
-  const [forbidden, setForbidden] = useState(false);
-  const superAdminPage = role === 'admin' && section === 'super-admin';
-
-  useEffect(() => {
-    let active = true;
-    async function check() {
-      try {
-        await apiRequest('/api/dashboard');
-        if (role === 'admin') await apiRequest('/api/dashboard/admin');
-        if (superAdminPage) await apiRequest('/api/dashboard/admin/super-admin');
-        if (active) setServerCheck('Access confirmed by the server.');
-      } catch (error) {
-        if (!active) return;
-        setServerCheck(error.message);
-        setForbidden(error.status === 403);
-      }
-    }
-    check();
-    return () => { active = false; };
-  }, [role, superAdminPage]);
+  if (role === 'admin' && section === 'super-admin' && user.adminRole !== 'Super Admin') {
+    return <div className="alert alert-warning">This section is available to Super Admins only.</div>;
+  }
 
   if (role === 'customer') return <CustomerWorkspace section={section} />;
   if (role === 'partner') return <PartnerWorkspace section={section} />;
   if (role === 'rider') return <RiderWorkspace section={section} />;
   if (role === 'admin') return <AdminWorkspace section={section} />;
 
-  if (forbidden) return <div className="alert alert-warning" role="alert">{serverCheck}</div>;
   if (section === 'super-admin' && user.adminRole !== 'Super Admin') {
     return <div className="alert alert-warning" role="alert">This section is available to Super Admins only.</div>;
   }
@@ -92,7 +71,7 @@ export default function DashboardPage() {
         <div>
           <p className="text-uppercase small text-primary fw-semibold mb-2">{user.adminRole || role} dashboard</p>
           <h1 className="h2 mb-1">Welcome, {user.displayName}</h1>
-          <p className="text-secondary mb-0">{serverCheck}</p>
+          <p className="text-secondary mb-0">Access confirmed.</p>
         </div>
         <RoleSummary user={user} />
       </div>
