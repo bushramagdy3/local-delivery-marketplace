@@ -1,5 +1,6 @@
 import express from 'express'
 import auth from './routes/auth.js'
+import customer from './routes/customer.js'
 import session from 'express-session'
 
 const port = 3000;
@@ -18,6 +19,7 @@ app.use(session({
     }
 }));
 app.use('/api/auth', auth); 
+app.use('/api/customer', customer);
 
 app.get('/', (req, res) => {
     return res.json({greeting : 'hello world'});

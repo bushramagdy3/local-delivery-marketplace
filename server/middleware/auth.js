@@ -6,6 +6,14 @@ export function requireAuth(req, res, next){
     res.status(401).json({message: "Please login to access your profile."});
 }
 
+export function requireCustomer(req, res, next){
+    if(req.session.user.role == 'customer'){
+        next();
+        return;
+    }
+    res.status(403).json({message: 'You do not have permission to access this page.'});
+}
+
 export function requireAdmin(req, res, next){
     if(req.session.user.role == 'admin'){
         next();
