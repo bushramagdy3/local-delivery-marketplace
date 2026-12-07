@@ -214,3 +214,50 @@ export async function logoutUser(req, res){
         return res.status(204).clearCookie('marketplace.sid').end();
     });
 }
+
+export async function getCurrentUserProfile(req, res){
+    const id = req.session.user.id;
+    const role = req.session.user.role;
+    if(role == 'customer'){
+        try{
+            const profile = await getCustomerProfile(id);
+            const user = profile.recordset[0];
+            return res.status(200).json({user: {displayName: user.customer_name, role, walletBalance: user.wallet_balance, activeAddress: user.active_address, activeZone: user.active_zone}});
+        }
+        catch(error){
+            return res.status(500).json({message: "Failed to obtain customer's profile", error: error.message});
+        }
+    }
+    else if(role == 'partner'){
+        try{
+            const profile = await getPartnerProfile(id);
+            const user = profile.recordset[0];
+            return res.status(200).json({user: {displayName: `${user.first_name} ${user.last_name}`, role, businessStatus: user.status, businessName: user.business_name}});
+        }
+        catch(error){
+            return res.status(500).json({message: "Failed to obtain partner's profile", error: error.message});
+        }
+    }
+    else if(role == 'rider'){
+        try{
+            const profile = await getRiderProfile(id);
+            const user = profile.recordset[0];
+            return res.status(200).json({user: {displayName: user.rider_name, role, zoneName: user.zone_name, vehicleType: user.vehicle_type, isAvailable: user.is_available}});
+        }
+        catch(error){
+            return res.status(500).json({message: "Failed to obtain rider's profile", error: error.message});
+        }
+    }
+    else if(role == 'admin'){
+        try{
+            const profile = await getAdminProfile(id);
+            const user = profile.recordset[0];
+            return res.status(200).json({user: {displayName: user.admin_name, role, adminRole: user.adminRole, zoneName: user.zone_name}});
+        }
+        catch(error){
+            return res.status(500).json({message: "Failed to obtain admin's profile", error: error.message});
+        }  
+    }
+    else
+        return res.status(400).json({message: 'This role does not exist.'});
+}
