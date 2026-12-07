@@ -1,0 +1,2604 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Local Delivery Marketplace API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Server greeting"
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Server health"
+                    }
+                }
+            }
+        },
+        "/api/auth/zones": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List zones"
+                    },
+                    "500": {
+                        "description": "Authentication or server error"
+                    }
+                }
+            }
+        },
+        "/api/auth/register/{role}": {
+            "parameters": [
+                {
+                    "name": "role",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "customer",
+                            "partner",
+                            "rider"
+                        ]
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "firstName": {
+                                        "type": "string",
+                                        "example": "Ali",
+                                        "maxLength": 30
+                                    },
+                                    "middleName": {
+                                        "type": "string",
+                                        "example": ""
+                                    },
+                                    "lastName": {
+                                        "type": "string",
+                                        "example": "Ahmed",
+                                        "maxLength": 30
+                                    },
+                                    "username": {
+                                        "type": "string",
+                                        "example": "ali",
+                                        "maxLength": 30
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password",
+                                        "maxLength": 30,
+                                        "format": "password"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "ali@example.com",
+                                        "format": "email"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "01234567890"
+                                    },
+                                    "dob": {
+                                        "type": "string",
+                                        "example": "2030-12-31",
+                                        "format": "date"
+                                    },
+                                    "vehicleType": {
+                                        "type": "string",
+                                        "example": "Motorcycle"
+                                    },
+                                    "plateNo": {
+                                        "type": "string",
+                                        "example": "ABC123"
+                                    },
+                                    "licenseNo": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    },
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "firstName",
+                                    "lastName",
+                                    "username",
+                                    "password",
+                                    "email"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Register an account"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "500": {
+                        "description": "Authentication or server error"
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "role": {
+                                        "type": "string",
+                                        "example": "customer",
+                                        "enum": [
+                                            "customer",
+                                            "partner",
+                                            "rider",
+                                            "admin"
+                                        ]
+                                    },
+                                    "username": {
+                                        "type": "string",
+                                        "example": "username"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password",
+                                        "format": "password"
+                                    }
+                                },
+                                "required": [
+                                    "role",
+                                    "username",
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Log in"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "500": {
+                        "description": "Authentication or server error"
+                    }
+                }
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "responses": {
+                    "204": {
+                        "description": "Logged out"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "500": {
+                        "description": "Authentication or server error"
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get current user"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "500": {
+                        "description": "Authentication or server error"
+                    }
+                }
+            }
+        },
+        "/api/customer/profile": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get customer profile"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/addresses": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List addresses and zones"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "description": {
+                                        "type": "string",
+                                        "example": "12 Main Street",
+                                        "maxLength": 150
+                                    },
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "description",
+                                    "zoneId"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Add an address"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/addresses/{addressId}": {
+            "parameters": [
+                {
+                    "name": "addressId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "description": {
+                                        "type": "string",
+                                        "example": "12 Main Street",
+                                        "maxLength": 150
+                                    },
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "description",
+                                    "zoneId"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Update an address"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "delete": {
+                "responses": {
+                    "200": {
+                        "description": "Delete an address"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/addresses/{addressId}/active": {
+            "parameters": [
+                {
+                    "name": "addressId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "responses": {
+                    "200": {
+                        "description": "Change active address"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/cards": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List saved cards"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "cardNumber": {
+                                        "type": "string",
+                                        "example": "1234567890123456"
+                                    },
+                                    "cardHolderName": {
+                                        "type": "string",
+                                        "example": "Ali Ahmed"
+                                    },
+                                    "expirationDate": {
+                                        "type": "string",
+                                        "example": "2030-12-31",
+                                        "format": "date"
+                                    }
+                                },
+                                "required": [
+                                    "cardNumber",
+                                    "cardHolderName",
+                                    "expirationDate"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Add a card"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/checkout/options": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List cards and vouchers"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/browse/categories": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List product categories"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/browse/search": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "shop"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Search businesses"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/browse/category": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "Food"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Find businesses by category"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/businesses/{businessId}": {
+            "parameters": [
+                {
+                    "name": "businessId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/favorites": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List favorites"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/favorites/toggle": {
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "itemId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "itemType": {
+                                        "type": "string",
+                                        "example": "Business",
+                                        "enum": [
+                                            "Business",
+                                            "Product"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "itemId",
+                                    "itemType"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Toggle a favorite"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/recommendations": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get recommended products"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/cart": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get active cart"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "responses": {
+                    "201": {
+                        "description": "Create a cart"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/cart/items": {
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "productId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "quantity": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "minimum": 1,
+                                        "maximum": 10
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "example": "No onions",
+                                        "maxLength": 255
+                                    }
+                                },
+                                "required": [
+                                    "productId",
+                                    "quantity"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Add a cart item"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/cart/items/{productId}": {
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "delete": {
+                "responses": {
+                    "200": {
+                        "description": "Remove a cart item"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/checkout/preview": {
+            "post": {
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "voucherId": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Preview checkout"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/checkout": {
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "paymentMethod": {
+                                        "type": "string",
+                                        "example": "Cash",
+                                        "enum": [
+                                            "Cash",
+                                            "Wallet",
+                                            "Card"
+                                        ]
+                                    },
+                                    "voucherId": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true
+                                    },
+                                    "cardId": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true,
+                                        "description": "Required when paymentMethod is Card."
+                                    }
+                                },
+                                "required": [
+                                    "paymentMethod"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Submit checkout"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/orders": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List orders"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/orders/{orderId}": {
+            "parameters": [
+                {
+                    "name": "orderId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get an order"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/orders/{orderId}/cancel": {
+            "parameters": [
+                {
+                    "name": "orderId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Cancel an order"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/orders/{orderId}/reorder": {
+            "parameters": [
+                {
+                    "name": "orderId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "addressId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "addressId"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Reorder"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/suborders/{suborderId}/feedback": {
+            "parameters": [
+                {
+                    "name": "suborderId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "headline": {
+                                        "type": "string",
+                                        "example": "Great delivery",
+                                        "maxLength": 100
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Thank you",
+                                        "maxLength": 500
+                                    },
+                                    "rating": {
+                                        "type": "integer",
+                                        "example": 5,
+                                        "minimum": 1,
+                                        "maximum": 5
+                                    }
+                                },
+                                "required": [
+                                    "headline",
+                                    "rating"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Submit feedback"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/customer/suborders/{suborderId}/rider-rating": {
+            "parameters": [
+                {
+                    "name": "suborderId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "rating": {
+                                        "type": "integer",
+                                        "example": 5,
+                                        "minimum": 1,
+                                        "maximum": 5
+                                    }
+                                },
+                                "required": [
+                                    "rating"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Rate a rider"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a customer session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/business": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get business details"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "My Business",
+                                        "maxLength": 100
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Local business"
+                                    },
+                                    "website": {
+                                        "type": "string",
+                                        "example": "https://example.com"
+                                    },
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "openingHour": {
+                                        "type": "string",
+                                        "example": "09:00"
+                                    },
+                                    "closingHour": {
+                                        "type": "string",
+                                        "example": "22:00"
+                                    },
+                                    "expectedDeliveryTime": {
+                                        "type": "integer",
+                                        "example": 30
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "01234567890"
+                                    },
+                                    "businessType": {
+                                        "type": "string",
+                                        "example": "Restaurant",
+                                        "enum": [
+                                            "Restaurant",
+                                            "Pharmacy"
+                                        ]
+                                    },
+                                    "cuisineType": {
+                                        "type": "string",
+                                        "example": "Egyptian",
+                                        "description": "Required for Restaurant."
+                                    },
+                                    "foodCategory": {
+                                        "type": "string",
+                                        "example": "Food",
+                                        "description": "Required for Restaurant."
+                                    },
+                                    "pharmacyType": {
+                                        "type": "string",
+                                        "description": "Required for Pharmacy."
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "zoneId",
+                                    "openingHour",
+                                    "closingHour",
+                                    "expectedDeliveryTime",
+                                    "businessType"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Register a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "openingHour": {
+                                        "type": "string",
+                                        "example": "09:00"
+                                    },
+                                    "closingHour": {
+                                        "type": "string",
+                                        "example": "22:00"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "01234567890"
+                                    },
+                                    "website": {
+                                        "type": "string",
+                                        "example": "https://example.com"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Update business details"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/products": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List products"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "productId": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true,
+                                        "description": "Omit when creating a product."
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Meal"
+                                    },
+                                    "category": {
+                                        "type": "string",
+                                        "example": "Food"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Fresh meal"
+                                    },
+                                    "price": {
+                                        "type": "number",
+                                        "example": 50
+                                    },
+                                    "isAvailable": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "category",
+                                    "price"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Add or update a product"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/products/{productId}/availability": {
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "isAvailable": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "isAvailable"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Change product availability"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/products/{productId}/promotion": {
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "discountAmount": {
+                                        "type": "number",
+                                        "example": 5
+                                    }
+                                },
+                                "required": [
+                                    "discountAmount"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Set product discount"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/reports/sales": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "fromDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    },
+                    {
+                        "name": "toDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get sales report"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/partner/reports/feedback": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get feedback overview"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a partner session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/profile": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get rider profile"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/availability": {
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "isAvailable": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "isAvailable"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Change rider availability"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/deliveries": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List active deliveries"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/deliveries/{deliveryId}/pickup": {
+            "parameters": [
+                {
+                    "name": "deliveryId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Mark delivery picked up"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/deliveries/{deliveryId}/delivered": {
+            "parameters": [
+                {
+                    "name": "deliveryId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Mark delivery delivered"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/rider/performance": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "fromDate",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    },
+                    {
+                        "name": "toDate",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get performance"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a rider session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/profile": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get admin profile"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/dashboard": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get platform dashboard"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses/pending": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List pending businesses"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses/{businessId}/approve": {
+            "parameters": [
+                {
+                    "name": "businessId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Approve a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses/{businessId}/reject": {
+            "parameters": [
+                {
+                    "name": "businessId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Reject a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List businesses"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses/{businessId}/suspend": {
+            "parameters": [
+                {
+                    "name": "businessId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "example": "Reason",
+                                        "maxLength": 255
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Suspend a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/businesses/{businessId}/reinstate": {
+            "parameters": [
+                {
+                    "name": "businessId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Reinstate a business"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/customers": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List customers, blacklists and vouchers"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/vouchers": {
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "customerId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "promoCode": {
+                                        "type": "string",
+                                        "example": "SAVE10",
+                                        "maxLength": 30
+                                    },
+                                    "isPercentage": {
+                                        "type": "boolean",
+                                        "example": true
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "example": 10
+                                    },
+                                    "expiryDate": {
+                                        "type": "string",
+                                        "example": "2030-12-31",
+                                        "format": "date"
+                                    }
+                                },
+                                "required": [
+                                    "customerId",
+                                    "promoCode",
+                                    "isPercentage",
+                                    "amount",
+                                    "expiryDate"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Issue a voucher"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/customers/{customerId}/blacklist": {
+            "parameters": [
+                {
+                    "name": "customerId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "example": "Reason",
+                                        "maxLength": 255
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Blacklist a customer"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/customers/{customerId}/lift-blacklist": {
+            "parameters": [
+                {
+                    "name": "customerId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "post": {
+                "responses": {
+                    "200": {
+                        "description": "Lift a customer blacklist"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/zones": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List zones"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "zoneName": {
+                                        "type": "string",
+                                        "example": "New Zone"
+                                    },
+                                    "deliveryFee": {
+                                        "type": "number",
+                                        "example": 10
+                                    }
+                                },
+                                "required": [
+                                    "zoneName",
+                                    "deliveryFee"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Create a zone"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/zones/{zoneId}/fee": {
+            "parameters": [
+                {
+                    "name": "zoneId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "deliveryFee": {
+                                        "type": "number",
+                                        "example": 10
+                                    }
+                                },
+                                "required": [
+                                    "deliveryFee"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Change zone delivery fee"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/admins": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "List admins and zones"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            },
+            "post": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "firstName": {
+                                        "type": "string",
+                                        "example": "Ali"
+                                    },
+                                    "middleName": {
+                                        "type": "string",
+                                        "example": ""
+                                    },
+                                    "lastName": {
+                                        "type": "string",
+                                        "example": "Ahmed"
+                                    },
+                                    "username": {
+                                        "type": "string",
+                                        "example": "admin"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password",
+                                        "format": "password"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "admin@example.com"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "01234567890"
+                                    },
+                                    "dob": {
+                                        "type": "string",
+                                        "example": "2030-12-31",
+                                        "format": "date"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "example": "Zone Admin",
+                                        "enum": [
+                                            "Super Admin",
+                                            "Zone Admin"
+                                        ]
+                                    },
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true,
+                                        "description": "Required for Zone Admin; null for Super Admin."
+                                    }
+                                },
+                                "required": [
+                                    "firstName",
+                                    "lastName",
+                                    "username",
+                                    "password",
+                                    "email",
+                                    "role"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Create an admin"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/admins/{adminId}/zone": {
+            "parameters": [
+                {
+                    "name": "adminId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 1
+                    }
+                }
+            ],
+            "put": {
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "zoneId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "zoneId"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Assign an admin to a zone"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires a Super Admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/insights/zone-comparison": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "fromDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    },
+                    {
+                        "name": "toDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Compare zones"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/insights/revenue": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get daily revenue"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/insights/riders": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "fromDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    },
+                    {
+                        "name": "toDate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get rider insights"
+                    },
+                    "400": {
+                        "description": "Invalid request or action"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        },
+        "/api/admin/insights/market": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Get market insights"
+                    },
+                    "401": {
+                        "description": "Login required or invalid credentials"
+                    },
+                    "403": {
+                        "description": "Access denied. Requires an admin session."
+                    },
+                    "503": {
+                        "description": "Database or service unavailable"
+                    }
+                }
+            }
+        }
+    }
+}

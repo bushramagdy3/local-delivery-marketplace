@@ -5,6 +5,8 @@ import partner from './routes/partner.js'
 import rider from './routes/rider.js'
 import admin from './routes/admin.js'
 import session from 'express-session'
+import swaggerUI from 'swagger-ui-express'
+import swaggerUIObject from './swagger.json' with {type: 'json'}
 
 const port = 3000;
 
@@ -21,6 +23,7 @@ app.use(session({
         maxAge: 60000, // time alive, if unmodified it expires
     }
 }));
+app.use('/docs', swaggerUI.serve , swaggerUI.setup(swaggerUIObject))
 app.use('/api/auth', auth); 
 app.use('/api/customer', customer);
 app.use('/api/partner', partner);
