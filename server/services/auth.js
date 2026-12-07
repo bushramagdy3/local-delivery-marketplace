@@ -208,10 +208,9 @@ export async function loginUser(req, res){
 }
 
 export async function logoutUser(req, res){
-    res.clearCookie('marketplace.sid'); //instruct browser to clear the cookie
     req.session.destroy((error) => {
         if(error)
             return res.status(500).json({message: "Failed to logout user."});
-        return res.status(204).end();
+        return res.status(204).clearCookie('marketplace.sid').end();
     });
 }
