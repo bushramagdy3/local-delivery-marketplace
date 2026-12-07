@@ -222,6 +222,8 @@ export async function getCurrentUserProfile(req, res){
         try{
             const profile = await getCustomerProfile(id);
             const user = profile.recordset[0];
+            if(!user)
+                return res.status(404).json({message: 'Account not found.'});
             return res.status(200).json({user: {displayName: user.customer_name, role, walletBalance: user.wallet_balance, activeAddress: user.active_address, activeZone: user.active_zone}});
         }
         catch(error){
@@ -232,6 +234,8 @@ export async function getCurrentUserProfile(req, res){
         try{
             const profile = await getPartnerProfile(id);
             const user = profile.recordset[0];
+            if(!user)
+                return res.status(404).json({message: 'Account not found.'});
             return res.status(200).json({user: {displayName: `${user.first_name} ${user.last_name}`, role, businessStatus: user.status, businessName: user.business_name}});
         }
         catch(error){
@@ -242,6 +246,8 @@ export async function getCurrentUserProfile(req, res){
         try{
             const profile = await getRiderProfile(id);
             const user = profile.recordset[0];
+            if(!user)
+                return res.status(404).json({message: 'Account not found.'});
             return res.status(200).json({user: {displayName: user.rider_name, role, zoneName: user.zone_name, vehicleType: user.vehicle_type, isAvailable: user.is_available}});
         }
         catch(error){
@@ -252,6 +258,8 @@ export async function getCurrentUserProfile(req, res){
         try{
             const profile = await getAdminProfile(id);
             const user = profile.recordset[0];
+            if(!user)
+                return res.status(404).json({message: 'Account not found.'});
             return res.status(200).json({user: {displayName: user.admin_name, role, adminRole: user.adminRole, zoneName: user.zone_name}});
         }
         catch(error){
