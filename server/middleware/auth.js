@@ -22,6 +22,14 @@ export function requirePartner(req, res, next){
     res.status(403).json({message: 'You do not have permission to access this page.'});
 }
 
+export function requireRider(req, res, next){
+    if(req.session.user.role == 'rider'){
+        next();
+        return;
+    }
+    res.status(403).json({message: 'You do not have permission to access this page.'});
+}
+
 export function requireAdmin(req, res, next){
     if(req.session.user.role == 'admin'){
         next();
