@@ -102,102 +102,107 @@ export async function loginUser(req, res){
     if(!password || !(typeof password == 'string') || (password.length > 30))
         return res.status(400).json({message: 'Please type a valid password.'});
     
-    if(role == 'customer'){
-        const result = await loginCustomer(username, password);
-        const isValid = result.recordset[0]?.isValid;
-        if(isValid){
-            req.session.regenerate(async (error) => {
-                if(error)
-                    return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
-                try{
-                    var id = await getUserId(username);
-                    id = id.recordset[0].id;
-                    const profile = await getCustomerProfile(id);
-                    const user = profile.recordset[0];
-                    user.role = role;
-                    req.session.user = {id, role};
-                    return res.status(200).json({user: {displayName: user.customer_name, role, walletBalance: user.wallet_balance, activeAddress: user.active_address, activeZone: user.active_zone}});
-                }
-                catch(error){
-                    return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
-                }
-            });
+    try{
+        if(role == 'customer'){
+            const result = await loginCustomer(username, password);
+            const isValid = result.recordset[0]?.isValid;
+            if(isValid){
+                req.session.regenerate(async (error) => {
+                    if(error)
+                        return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
+                    try{
+                        var id = await getUserId(username);
+                        id = id.recordset[0].id;
+                        const profile = await getCustomerProfile(id);
+                        const user = profile.recordset[0];
+                        user.role = role;
+                        req.session.user = {id, role};
+                        return res.status(200).json({user: {displayName: user.customer_name, role, walletBalance: user.wallet_balance, activeAddress: user.active_address, activeZone: user.active_zone}});
+                    }
+                    catch(error){
+                        return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
+                    }
+                });
+            }
+            else
+                return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
+        }   
+        else if(role == 'partner'){
+            const result = await loginPartner(username, password);
+            const isValid = result.recordset[0]?.isValid;
+            if(isValid){
+                req.session.regenerate(async (error) => {
+                    if(error)
+                        return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
+                    try{
+                        var id = await getUserId(username);
+                        id = id.recordset[0].id;
+                        const profile = await getPartnerProfile(id);
+                        const user = profile.recordset[0];
+                        user.role = role;
+                        req.session.user = {id, role};
+                        return res.status(200).json({user: {displayName: `${user.first_name} ${user.last_name}`, role, businessStatus: user.status, businessName: user.business_name}});
+                    }
+                    catch(error){
+                        return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
+                    }
+                });
+            }
+            else
+                return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
         }
+        else if(role == 'rider'){
+            const result = await loginRider(username, password);
+            const isValid = result.recordset[0]?.isValid;
+            if(isValid){
+                req.session.regenerate(async (error) => {
+                    if(error)
+                        return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
+                    try{
+                        var id = await getUserId(username);
+                        id = id.recordset[0].id;
+                        const profile = await getRiderProfile(id);
+                        const user = profile.recordset[0];
+                        user.role = role;
+                        req.session.user = {id, role};
+                        return res.status(200).json({user: {displayName: user.rider_name, role, zoneName: user.zone_name, vehicleType: user.vehicle_type, isAvailable: user.is_available}});
+                    }
+                    catch(error){
+                        return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
+                    }
+                });
+            }
+            else
+                return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
+        } 
+        else if(role == 'admin'){
+            const result = await loginAdmin(username, password);
+            const isValid = result.recordset[0]?.isValid;
+            if(isValid){
+                req.session.regenerate(async (error) => {
+                    if(error)
+                        return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
+                    try{
+                        var id = await getUserId(username);
+                        id = id.recordset[0].id;
+                        const profile = await getAdminProfile(id);
+                        const user = profile.recordset[0];
+                        user.role = role;
+                        req.session.user = {id, role, adminRole: user.adminRole};
+                        return res.status(200).json({user: {displayName: user.admin_name, role, adminRole: user.adminRole, zoneName: user.zone_name}});
+                    }
+                    catch(error){
+                        return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
+                    }
+                });
+            }
+            else
+                return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
+        } 
         else
-            return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
-    }   
-    else if(role == 'partner'){
-        const result = await loginPartner(username, password);
-        const isValid = result.recordset[0]?.isValid;
-        if(isValid){
-            req.session.regenerate(async (error) => {
-                if(error)
-                    return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
-                try{
-                    var id = await getUserId(username);
-                    id = id.recordset[0].id;
-                    const profile = await getPartnerProfile(id);
-                    const user = profile.recordset[0];
-                    user.role = role;
-                    req.session.user = {id, role};
-                    return res.status(200).json({user: {displayName: `${user.first_name} ${user.last_name}`, role, businessStatus: user.status, businessName: user.business_name}});
-                }
-                catch(error){
-                    return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
-                }
-            });
-        }
-        else
-            return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
+            return res.status(400).json({message: 'This role does not exist.'});
     }
-    else if(role == 'rider'){
-        const result = await loginRider(username, password);
-        const isValid = result.recordset[0]?.isValid;
-        if(isValid){
-            req.session.regenerate(async (error) => {
-                if(error)
-                    return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
-                try{
-                    var id = await getUserId(username);
-                    id = id.recordset[0].id;
-                    const profile = await getRiderProfile(id);
-                    const user = profile.recordset[0];
-                    user.role = role;
-                    req.session.user = {id, role};
-                    return res.status(200).json({user: {displayName: user.rider_name, role, zoneName: user.zone_name, vehicleType: user.vehicle_type, isAvailable: user.is_available}});
-                }
-                catch(error){
-                    return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
-                }
-            });
-        }
-        else
-            return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
-    } 
-    else if(role == 'admin'){
-        const result = await loginAdmin(username, password);
-        const isValid = result.recordset[0]?.isValid;
-        if(isValid){
-            req.session.regenerate(async (error) => {
-                if(error)
-                    return res.status(500).json({message: 'Could not regenerate session.', error: error.message});
-                try{
-                    var id = await getUserId(username);
-                    id = id.recordset[0].id;
-                    const profile = await getAdminProfile(id);
-                    const user = profile.recordset[0];
-                    user.role = role;
-                    req.session.user = {id, role};
-                    return res.status(200).json({user: {displayName: user.admin_name, role, adminRole: user.adminRole, zoneName: user.zone_name}});
-                }
-                catch(error){
-                    return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
-                }
-            });
-        }
-        else
-            return res.status(401).json({message: 'Incorrect credentials or unavailable account.'});
-    } 
-    else
-        return res.status(400).json({message: 'This role does not exist.'});
+    catch(error){
+        return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
+    }
 }
