@@ -1,6 +1,6 @@
 import express from 'express'
 import auth from './routes/auth.js'
-import session from 'express-session';
+import session from 'express-session'
 
 const port = 3000;
 

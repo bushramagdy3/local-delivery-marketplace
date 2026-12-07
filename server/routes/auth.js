@@ -1,9 +1,10 @@
 import express from 'express'
-import {getZones, registerRole} from '../services/auth.js'
+import {getZones, registerRole, loginUser} from '../services/auth.js'
 
 const router = express.Router();
 
 router.get('/zones', getZones);
 router.post('/register/:role', registerRole)
+router.post('/login', loginUser)
 
 export default router;
