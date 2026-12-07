@@ -7,6 +7,7 @@ const port = 3000;
 const app = express();
 app.use(express.json());
 app.use(session({
+    name: marketplace.sid,
     secret: process.env.SESSION_SECRET, //secret some algorithm will use to generate signature
     resave: false, // don't resave session in memory (store) if not modified
     saveUninitialized: false, // don't save session in store if initialized but unmodified
