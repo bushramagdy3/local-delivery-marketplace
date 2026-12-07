@@ -1,10 +1,21 @@
 import express from 'express'
 import auth from './routes/auth.js'
+import session from 'express-session';
 
 const port = 3000;
 
 const app = express();
 app.use(express.json());
+app.use(session({
+    secret: process.env.SESSION_SECRET, //secret some algorithm will use to generate signature
+    resave: false, // don't resave session in memory (store) if not modified
+    saveUninitialized: false, // don't save session in store if initialized but unmodified
+    cookie: {
+        httpOnly: true, // accessible from http/https requests only, not frontend code
+        secure: false, // accessible through https only, set to false for development
+        maxAge: 60000, // time alive, if unmodified it expires
+    }
+}));
 app.use('/api/auth', auth); 
 
 app.get('/', (req, res) => {
