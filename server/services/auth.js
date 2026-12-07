@@ -206,3 +206,11 @@ export async function loginUser(req, res){
         return res.status(500).json({message: 'Failed to login, please try again later', error: error.message});
     }
 }
+
+export async function logoutUser(req, res){
+    req.session.destroy((error) => {
+        if(error)
+            return res.status(500).json({message: "Failed to logout user."});
+        return res.status(204).end();
+    });
+}
